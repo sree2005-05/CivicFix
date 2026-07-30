@@ -99,7 +99,9 @@ export const MyReports = () => {
       {!loading && !error && reports.length > 0 && (
         <div className="flex flex-col gap-3">
           {reports.map((report) => (
-            <ReportPreviewCard key={report.id} report={report} />
+            <Link key={report.id} to={`/report/${report.id}`} className="block group">
+              <ReportPreviewCard report={report} />
+            </Link>
           ))}
         </div>
       )}

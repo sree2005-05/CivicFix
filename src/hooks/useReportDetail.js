@@ -18,7 +18,7 @@ export const useReportDetail = (reportId) => {
       // Fetch report with profile
       const { data: reportData, error: reportErr } = await supabase
         .from('reports')
-        .select('*, profiles(name, avatar_url)')
+        .select('*, profiles!reports_user_id_fkey(name, avatar_url)')
         .eq('id', reportId)
         .single();
       if (reportErr) throw reportErr;

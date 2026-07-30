@@ -1,7 +1,7 @@
 import React from 'react';
 import { StatusBadge } from './StatusBadge';
 import { PriorityBadge } from './PriorityBadge';
-import { MapPin, Clock, Tag } from 'lucide-react';
+import { MapPin, Clock, Tag, Heart, MessageSquare } from 'lucide-react';
 
 export const ReportPreviewCard = ({ report }) => {
   const formattedDate = report.created_at
@@ -46,19 +46,31 @@ export const ReportPreviewCard = ({ report }) => {
         </p>
 
         <div className="flex items-center gap-3 mt-auto flex-wrap text-xs text-slate-500">
-          <span className="flex items-center gap-1">
-            <Tag className="w-3 h-3" />
+          <span className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-850 text-slate-400">
+            <Tag className="w-3 h-3 text-slate-500" />
             {report.category}
           </span>
           {report.latitude && report.longitude && (
             <span className="flex items-center gap-1">
-              <MapPin className="w-3 h-3" />
+              <MapPin className="w-3 h-3 text-slate-600" />
               {parseFloat(report.latitude).toFixed(3)},{' '}
               {parseFloat(report.longitude).toFixed(3)}
             </span>
           )}
+          {report.support_count !== undefined && (
+            <span className="flex items-center gap-1 text-slate-400">
+              <Heart className="w-3 h-3 text-rose-450 fill-rose-500/10" />
+              {report.support_count}
+            </span>
+          )}
+          {report.comment_count !== undefined && (
+            <span className="flex items-center gap-1 text-slate-400">
+              <MessageSquare className="w-3 h-3 text-indigo-400 fill-indigo-500/10" />
+              {report.comment_count}
+            </span>
+          )}
           <span className="flex items-center gap-1 ml-auto">
-            <Clock className="w-3 h-3" />
+            <Clock className="w-3 h-3 text-slate-600" />
             {formattedDate}
           </span>
         </div>

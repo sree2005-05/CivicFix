@@ -62,8 +62,8 @@ serve(async (req) => {
 
     console.log(`Image fetched. ContentType: ${contentType}, Size: ${arrayBuffer.byteLength} bytes`);
 
-    // 2. Call Gemini 1.5 Flash 8B (has genuine free tier, no billing required)
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-8b:generateContent?key=${apiKey}`;
+    // 2. Call Gemini 1.5 Flash (has genuine free tier, no billing required)
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
 
     const prompt = `You are a civic issue classifier. Analyze this image and return ONLY a raw JSON object (no markdown, no code blocks, no backticks) with exactly these fields:
 {

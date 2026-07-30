@@ -12,6 +12,7 @@ import { Home } from '../pages/Home';
 import { ReportIssue } from '../pages/ReportIssue';
 import { MyReports } from '../pages/MyReports';
 import { CommunityFeed } from '../pages/CommunityFeed';
+import { ReportDetail } from '../pages/ReportDetail';
 import { Notifications } from '../pages/Notifications';
 import { Profile } from '../pages/Profile';
 
@@ -42,6 +43,14 @@ export const AppRouter = () => {
         element={
           <ProtectedWithShell>
             <ReportIssue />
+          </ProtectedWithShell>
+        }
+      />
+      <Route
+        path="/report/:id"
+        element={
+          <ProtectedWithShell>
+            <ReportDetail />
           </ProtectedWithShell>
         }
       />

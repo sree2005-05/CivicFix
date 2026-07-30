@@ -40,7 +40,7 @@ export const useReports = () => {
         .from('reports')
         .select(`
           *,
-          profiles (
+          profiles!reports_user_id_fkey (
             name,
             avatar_url
           )
