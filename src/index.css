@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-[#fffdf5] text-[#173d2a] antialiased font-sans selection:bg-[#d9e7b8] selection:text-[#173d2a];
+    @apply bg-white text-slate-950 antialiased font-sans selection:bg-blue-200 selection:text-slate-950;
   }
 }
 
@@ -63,17 +63,17 @@
 }
 
 /* Resident pages use a warm, community-first visual system. Authority views retain their data-dense styling. */
-.resident-experience .text-slate-100, .resident-experience .text-slate-200, .resident-experience .text-slate-300, .resident-experience .text-slate-350 { color: #173d2a !important; }
-.resident-experience .text-slate-400, .resident-experience .text-slate-500, .resident-experience .text-slate-600 { color: #60715e !important; }
-.resident-experience .text-slate-450, .resident-experience .text-slate-650 { color: #4c6149 !important; }
-.resident-experience .bg-slate-900, .resident-experience .bg-slate-900\/70, .resident-experience .bg-slate-900\/50, .resident-experience .bg-slate-900\/40, .resident-experience .bg-slate-950\/40, .resident-experience .bg-slate-850 { background-color: #fffdf5 !important; }
-.resident-experience .border-slate-800, .resident-experience .border-slate-850 { border-color: #d6e1cb !important; }
+.resident-experience .text-slate-100, .resident-experience .text-slate-200, .resident-experience .text-slate-300, .resident-experience .text-slate-350 { color: #0b1220 !important; }
+.resident-experience .text-slate-400, .resident-experience .text-slate-500, .resident-experience .text-slate-600 { color: #334155 !important; }
+.resident-experience .text-slate-450, .resident-experience .text-slate-650 { color: #475569 !important; }
+.resident-experience .bg-slate-900, .resident-experience .bg-slate-900\/70, .resident-experience .bg-slate-900\/50, .resident-experience .bg-slate-900\/40, .resident-experience .bg-slate-950\/40, .resident-experience .bg-slate-850 { background-color: #ffffff !important; }
+.resident-experience .border-slate-800, .resident-experience .border-slate-850 { border-color: #cbd5e1 !important; }
 .resident-experience .rounded-xl, .resident-experience .rounded-2xl, .resident-experience .rounded-3xl { border-radius: 1.5rem; }
-.resident-experience input, .resident-experience textarea, .resident-experience select { background-color: #f0f3df !important; border-color: #d6e1cb !important; color: #173d2a !important; border-radius: 1rem !important; }
+.resident-experience input, .resident-experience textarea, .resident-experience select { background-color: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #0b1220 !important; border-radius: 1rem !important; }
 .resident-experience button { border-radius: 9999px; }
-.resident-experience .bg-emerald-500\/10, .resident-experience .bg-emerald-500\/15, .resident-experience .bg-emerald-500\/20 { background-color: #e5edd8 !important; }
-.resident-experience .text-emerald-400, .resident-experience .text-emerald-450, .resident-experience .text-emerald-405 { color: #24533b !important; }
-.resident-experience .bg-gradient-to-r.from-emerald-500, .resident-experience .bg-gradient-to-br.from-emerald-500 { background: #24533b !important; }
-.resident-experience :is(label, legend) { color: #173d2a !important; font-weight: 600; }
+.resident-experience .bg-emerald-500\/10, .resident-experience .bg-emerald-500\/15, .resident-experience .bg-emerald-500\/20 { background-color: #dbeafe !important; }
+.resident-experience .text-emerald-400, .resident-experience .text-emerald-450, .resident-experience .text-emerald-405 { color: #1d4ed8 !important; }
+.resident-experience .bg-gradient-to-r.from-emerald-500, .resident-experience .bg-gradient-to-br.from-emerald-500 { background: #1d4ed8 !important; }
+.resident-experience :is(label, legend) { color: #0b1220 !important; font-weight: 600; }
 .resident-experience .bg-rose-500\/10 { background-color: #fff1ed !important; }
 .resident-experience .text-rose-400 { color: #a7382d !important; }
