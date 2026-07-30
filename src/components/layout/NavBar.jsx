@@ -1,63 +1,11 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { Home, Newspaper, PlusCircle, Bell, User, Shield } from 'lucide-react';
+import { Bell, Menu, PlusCircle, Shield } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
-import { Button } from '../ui/Button';
-
-const residentNavItems = [
-  { to: '/home', icon: Home, label: 'Home' },
-  { to: '/feed', icon: Newspaper, label: 'Community Feed' },
-  { to: '/my-reports', icon: Shield, label: 'My Reports' },
-  { to: '/notifications', icon: Bell, label: 'Notifications' },
-  { to: '/profile', icon: User, label: 'Profile' },
-];
 
 export const NavBar = () => {
   const { profile } = useAuth();
-  const navItems = profile?.role === 'authority'
-    ? [
-        { to: '/admin', icon: Home, label: 'Dashboard' },
-        { to: '/admin/reports', icon: Newspaper, label: 'Reports' },
-        { to: '/admin/analytics', icon: Bell, label: 'Analytics' },
-        { to: '/admin/profile', icon: User, label: 'Profile' },
-      ]
-    : residentNavItems;
-
-  return (
-    <nav className="hidden md:flex sticky top-0 z-50 glass border-b border-white/5 px-6 py-4 items-center justify-between">
-      {/* Brand */}
-      <div className="flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-950/30">
-          <Shield className="w-4 h-4 text-white" />
-        </div>
-        <span className="font-bold text-slate-100 text-lg tracking-tight">
-          Civic<span className="text-emerald-400">Fix</span>
-        </span>
-      </div>
-
-      {/* Nav links */}
-      <ul className="flex items-center gap-1">
-        {navItems.map(({ to, icon: Icon, label }) => (
-          <li key={to}>
-            <NavLink
-              to={to}
-              className={({ isActive }) =>
-                `flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
-                  isActive
-                    ? 'text-emerald-400 bg-emerald-500/10'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                }`
-              }
-            >
-              <Icon className="w-4 h-4" />
-              {label}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
-
-      {/* Report CTA */}
-      {profile?.role !== 'authority' && <NavLink to="/report"><Button variant="primary" size="md" icon={PlusCircle}>Report Issue</Button></NavLink>}
-    </nav>
-  );
+  const authority = profile?.role === 'authority';
+  const links = authority ? [['/admin', 'Dashboard'], ['/admin/reports', 'Reports'], ['/admin/analytics', 'Analytics']] : [['/home', 'Home'], ['/report', 'Report Issue'], ['/feed', 'Community Feed'], ['/admin', 'Authority']];
+  return <nav className={`hidden md:flex fixed top-5 left-1/2 z-50 w-[min(94%,1180px)] -translate-x-1/2 items-center justify-between rounded-full px-5 py-3 shadow-xl backdrop-blur-xl ${authority ? 'bg-slate-950/90 text-slate-100' : 'bg-[#fffdf5]/92 text-[#173d2a]'}`}><NavLink to={authority ? '/admin' : '/home'} className="flex items-center gap-2 font-bold text-lg"><span className="grid h-9 w-9 place-items-center rounded-full bg-[#24533b] text-white"><Shield className="h-4 w-4"/></span>CivicFix</NavLink><div className="flex items-center gap-1">{links.map(([to, label]) => <NavLink key={to} to={to} className={({isActive}) => `rounded-full px-4 py-2 text-sm font-medium ${isActive ? 'bg-[#e5edd8] text-[#24533b]' : 'hover:bg-[#f0f3df]'}`}>{label}</NavLink>)}</div><div className="flex items-center gap-2"><NavLink to="/notifications" className="grid h-10 w-10 place-items-center rounded-full bg-[#f0f3df] text-[#24533b]"><Bell className="h-4 w-4"/></NavLink>{!authority && <NavLink to="/report" className="inline-flex items-center gap-2 rounded-full bg-[#24533b] px-4 py-2.5 text-sm font-semibold text-white"><PlusCircle className="h-4 w-4"/>Report issue</NavLink>}</div></nav>;
 };

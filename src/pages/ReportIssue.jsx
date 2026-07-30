@@ -178,7 +178,7 @@ export const ReportIssue = () => {
   };
 
   return (
-    <div className="max-w-xl mx-auto px-4 py-6 flex flex-col gap-6">
+    <div className="resident-experience max-w-xl mx-auto px-4 pt-28 py-10 flex flex-col gap-6">
       {/* Header */}
       <div className="flex items-center gap-3">
         {step > 0 && step < STEPS.SUCCESS && (

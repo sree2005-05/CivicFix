@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-slate-950 text-slate-100 antialiased font-sans selection:bg-emerald-500/30 selection:text-emerald-300;
+    @apply bg-[#fffdf5] text-[#173d2a] antialiased font-sans selection:bg-[#d9e7b8] selection:text-[#173d2a];
   }
 }
 
@@ -61,3 +61,12 @@
 .animate-pulse-ring {
   animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }
+
+/* Resident pages use a warm, community-first visual system. Authority views retain their data-dense styling. */
+.resident-experience .text-slate-100, .resident-experience .text-slate-200, .resident-experience .text-slate-300, .resident-experience .text-slate-350 { color: #173d2a !important; }
+.resident-experience .text-slate-400, .resident-experience .text-slate-500, .resident-experience .text-slate-600 { color: #60715e !important; }
+.resident-experience .bg-slate-900, .resident-experience .bg-slate-900\/70, .resident-experience .bg-slate-900\/50, .resident-experience .bg-slate-900\/40, .resident-experience .bg-slate-950\/40, .resident-experience .bg-slate-850 { background-color: #fffdf5 !important; }
+.resident-experience .border-slate-800, .resident-experience .border-slate-850 { border-color: #d6e1cb !important; }
+.resident-experience .rounded-xl, .resident-experience .rounded-2xl, .resident-experience .rounded-3xl { border-radius: 1.5rem; }
+.resident-experience input, .resident-experience textarea, .resident-experience select { background-color: #f0f3df !important; border-color: #d6e1cb !important; color: #173d2a !important; border-radius: 1rem !important; }
+.resident-experience button { border-radius: 9999px; }

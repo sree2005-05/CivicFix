@@ -1,130 +1,27 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import {
-  PlusCircle, ClipboardList, Newspaper, Bell, ArrowRight,
-  Zap, MapPin, CheckCircle2, Clock
-} from 'lucide-react';
+import { ArrowRight, CheckCircle2, Heart, MapPin, Search, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
-import { Button } from '../components/ui/Button';
-import { Card } from '../components/ui/Card';
 
-const statItems = [
-  { label: 'Reports Filed', value: '12,400+', icon: ClipboardList, color: 'text-emerald-400' },
-  { label: 'Issues Resolved', value: '9,180+', icon: CheckCircle2, color: 'text-teal-400' },
-  { label: 'Cities Active', value: '34', icon: MapPin, color: 'text-indigo-400' },
-  { label: 'Avg. Resolution', value: '48 hrs', icon: Clock, color: 'text-amber-400' },
-];
-
-const quickLinks = [
-  {
-    to: '/feed',
-    icon: Newspaper,
-    label: 'Community Feed',
-    description: 'See what others are reporting',
-    color: 'from-indigo-500/20 to-indigo-600/5 border-indigo-500/20 hover:border-indigo-400/40',
-    iconColor: 'text-indigo-400',
-  },
-  {
-    to: '/my-reports',
-    icon: ClipboardList,
-    label: 'My Reports',
-    description: 'Track your submitted issues',
-    color: 'from-teal-500/20 to-teal-600/5 border-teal-500/20 hover:border-teal-400/40',
-    iconColor: 'text-teal-400',
-  },
-  {
-    to: '/notifications',
-    icon: Bell,
-    label: 'Notifications',
-    description: 'Updates on your reports',
-    color: 'from-amber-500/20 to-amber-600/5 border-amber-500/20 hover:border-amber-400/40',
-    iconColor: 'text-amber-400',
-  },
+const stories = [
+  { icon: Users, title: 'Community Reports', text: 'Bring local issues into view so neighbors and authorities can act together.', image: '/images/civicfix-neighborhood-hero.png', position: 'object-[72%_center]' },
+  { icon: ShieldCheck, title: 'Verified Fixes', text: 'Follow every update and see when a report reaches a real resolution.', image: '/images/civicfix-neighborhood-hero.png', position: 'object-[50%_center]' },
+  { icon: Heart, title: 'Active Volunteers', text: 'Support nearby reports and help give urgent problems the attention they deserve.', image: '/images/civicfix-neighborhood-hero.png', position: 'object-[88%_center]' },
 ];
 
 export const Home = () => {
   const { profile, user } = useAuth();
-  const displayName = profile?.name || user?.email?.split('@')[0] || 'Resident';
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-
-  return (
-    <div className="max-w-2xl mx-auto px-4 py-6 flex flex-col gap-8">
-
-      {/* Hero Greeting */}
-      <section className="flex flex-col gap-2">
-        <p className="text-sm text-slate-500 font-medium">{greeting} 👋</p>
-        <h1 className="text-3xl font-bold text-slate-100 leading-snug">
-          Hello, <span className="text-emerald-400">{displayName}</span>!
-        </h1>
-        <p className="text-slate-400 text-sm leading-relaxed">
-          Help improve your neighborhood. Report a civic issue — it only takes a minute.
-        </p>
-      </section>
-
-      {/* Primary CTA */}
-      <section>
-        <Link to="/report">
-          <div className="relative group rounded-3xl overflow-hidden bg-gradient-to-br from-emerald-600/20 via-teal-700/10 to-slate-900 border border-emerald-500/20 hover:border-emerald-400/40 transition-all duration-500 p-8">
-            {/* glow */}
-            <div className="absolute -top-10 -right-10 w-40 h-40 bg-emerald-500/10 rounded-full filter blur-2xl group-hover:scale-150 transition-transform duration-700" />
-            <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-2">
-                  <Zap className="w-3.5 h-3.5" />
-                  Quick Reporting
-                </div>
-                <h2 className="text-xl font-bold text-slate-100 mb-1">Report a Civic Issue</h2>
-                <p className="text-slate-400 text-sm">
-                  Capture a photo and describe the problem — AI will assist in Stage 2.
-                </p>
-              </div>
-              <div className="flex-shrink-0">
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 shadow-xl shadow-emerald-950/30 group-hover:scale-105 transition-transform duration-300">
-                  <PlusCircle className="w-8 h-8 text-white" />
-                </div>
-              </div>
-            </div>
-            <div className="relative z-10 mt-5">
-              <Button variant="primary" size="md" className="shadow-lg shadow-emerald-950/20">
-                Start Reporting <ArrowRight className="ml-1.5 w-4 h-4" />
-              </Button>
-            </div>
-          </div>
-        </Link>
-      </section>
-
-      {/* Stats Row */}
-      <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {statItems.map(({ label, value, icon: Icon, color }) => (
-          <Card key={label} className="text-center !p-4">
-            <Icon className={`w-5 h-5 mx-auto mb-2 ${color}`} />
-            <p className="text-xl font-bold text-slate-100">{value}</p>
-            <p className="text-xs text-slate-500 mt-0.5">{label}</p>
-          </Card>
-        ))}
-      </section>
-
-      {/* Quick Links */}
-      <section className="flex flex-col gap-3">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">Quick Access</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {quickLinks.map(({ to, icon: Icon, label, description, color, iconColor }) => (
-            <Link
-              key={to}
-              to={to}
-              className={`group flex flex-col gap-2 p-4 rounded-2xl bg-gradient-to-br border transition-all duration-300 hover:-translate-y-0.5 ${color}`}
-            >
-              <Icon className={`w-5 h-5 ${iconColor}`} />
-              <div>
-                <p className="text-sm font-semibold text-slate-200 group-hover:text-slate-100">{label}</p>
-                <p className="text-xs text-slate-500 mt-0.5">{description}</p>
-              </div>
-              <ArrowRight className={`w-4 h-4 ${iconColor} opacity-0 group-hover:opacity-100 transition-opacity mt-auto ml-auto`} />
-            </Link>
-          ))}
-        </div>
-      </section>
-    </div>
-  );
+  const displayName = profile?.name || user?.email?.split('@')[0] || 'Neighbor';
+  return <div className="resident-experience pb-14">
+    <section className="relative min-h-[620px] overflow-hidden bg-[#173d2a] px-4 pt-5 md:px-8 md:pt-7">
+      <img src="/images/civicfix-neighborhood-hero.png" alt="A thriving local neighborhood" className="absolute inset-0 h-full w-full object-cover"/>
+      <div className="absolute inset-0 bg-gradient-to-r from-[#102b1f]/90 via-[#173d2a]/56 to-[#173d2a]/18"/>
+      <div className="relative mx-auto flex min-h-[570px] max-w-7xl items-center py-24">
+        <div className="max-w-2xl text-white"><div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm backdrop-blur-md"><ShieldCheck className="h-4 w-4"/> Verified community network</div><p className="mb-4 text-sm font-semibold tracking-[.22em] text-[#d9e7b8] uppercase">Hello, {displayName}</p><h1 className="text-5xl font-bold leading-[.98] tracking-tight sm:text-6xl md:text-7xl">Fix your<br/>neighborhood faster.</h1><p className="mt-6 max-w-lg text-lg leading-relaxed text-white/85">Report local issues, rally community support, and follow every improvement from the first photo to the final fix.</p><Link to="/report" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#24533b] px-6 py-3.5 font-semibold shadow-xl shadow-black/20 transition hover:bg-[#173d2a]">Report an issue <ArrowRight className="h-4 w-4"/></Link></div>
+      </div>
+    </section>
+    <section className="relative z-10 mx-auto -mt-8 max-w-6xl px-4 md:-mt-10"><div className="grid gap-3 rounded-[2rem] bg-[#fffdf5] p-3 shadow-[0_18px_45px_rgba(24,53,35,.2)] md:grid-cols-[1.5fr_1fr_auto]"><label className="flex items-center gap-3 rounded-full bg-[#f0f3df] px-5 py-3 text-sm text-[#60715e]"><Search className="h-4 w-4 text-[#24533b]"/><input className="w-full bg-transparent outline-none placeholder:text-[#8b9884]" placeholder="Search by area or issue"/></label><select className="rounded-full bg-[#f0f3df] px-5 py-3 text-sm text-[#60715e] outline-none"><option>All categories</option><option>Roads</option><option>Sanitation</option><option>Water Supply</option></select><Link to="/feed" className="rounded-full bg-[#24533b] px-7 py-3 text-center text-sm font-semibold text-white">Explore issues</Link></div></section>
+    <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 md:grid-cols-2"><div className="relative"><img src="/images/civicfix-neighborhood-hero.png" alt="People enjoying a cared-for public space" className="h-[370px] w-full rounded-[2.5rem] object-cover object-[70%_center] shadow-lg"/><div className="absolute -bottom-5 -right-3 grid h-16 w-16 place-items-center rounded-full bg-[#d9e7b8] text-[#24533b] shadow-lg"><Sparkles className="h-7 w-7"/></div></div><div><p className="text-sm font-bold uppercase tracking-[.2em] text-[#5d7e52]">Better, together</p><h2 className="mt-4 text-4xl font-bold tracking-tight text-[#173d2a]">Welcome to CivicFix AI</h2><p className="mt-5 max-w-lg leading-relaxed text-[#60715e]">CivicFix turns everyday observations into clear, trackable reports. A photo and a few details can help make streets, parks, and public spaces better for everyone.</p><div className="mt-7 flex items-center gap-5"><Link to="/report" className="rounded-full bg-[#24533b] px-6 py-3 text-sm font-semibold text-white">Get started</Link><Link to="/feed" className="text-sm font-semibold text-[#24533b]">View community feed <ArrowRight className="ml-1 inline h-4 w-4"/></Link></div></div></section>
+    <section className="bg-[#e5edd8] px-5 py-20"><div className="mx-auto max-w-6xl"><div className="mx-auto mb-10 max-w-xl text-center"><p className="text-sm font-bold uppercase tracking-[.2em] text-[#5d7e52]">Small actions, real change</p><h2 className="mt-3 text-4xl font-bold text-[#173d2a]">How residents are helping</h2></div><div className="grid gap-6 md:grid-cols-3">{stories.map(({ icon: Icon, title, text, image, position }) => <article key={title} className="overflow-hidden rounded-[2rem] bg-[#fffdf5] p-3 shadow-[0_12px_28px_rgba(50,78,49,.1)]"><img src={image} alt="" className={`h-48 w-full rounded-[1.5rem] object-cover ${position}`}/><div className="p-4"><Icon className="h-5 w-5 text-[#5d7e52]"/><h3 className="mt-4 text-xl font-bold text-[#173d2a]">{title}</h3><p className="mt-2 text-sm leading-relaxed text-[#60715e]">{text}</p><Link to="/feed" className="mt-5 inline-flex rounded-full border border-[#bbccb0] px-4 py-2 text-sm font-semibold text-[#24533b]">Learn more</Link></div></article>)}</div><div className="mt-8 flex justify-center gap-2"><span className="h-2 w-7 rounded-full bg-[#24533b]"/><span className="h-2 w-2 rounded-full bg-[#b5c6a7]"/><span className="h-2 w-2 rounded-full bg-[#b5c6a7]"/></div></div></section>
+  </div>;
 };

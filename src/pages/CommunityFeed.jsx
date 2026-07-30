@@ -71,9 +71,9 @@ export const CommunityFeed = () => {
   }, [filters.sort, filters.userLocation]);
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6 flex flex-col gap-6">
+    <div className="resident-experience max-w-5xl mx-auto px-4 pt-28 py-10 flex flex-col gap-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="rounded-[2rem] bg-[#e5edd8] p-7 flex items-center justify-between shadow-sm">
         <div>
           <h1 className="text-xl font-bold text-slate-100">Community Feed</h1>
           <p className="text-xs text-slate-500 mt-0.5">Browse active reports filed in your city</p>
