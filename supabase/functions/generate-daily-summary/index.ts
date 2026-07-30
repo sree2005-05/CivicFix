@@ -1,7 +1,11 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
-Deno.serve(async () => {
+Deno.serve(async (request) => {
+  const cronSecret = Deno.env.get('DAILY_SUMMARY_CRON_SECRET');
+  if (!cronSecret || request.headers.get('x-cron-secret') !== cronSecret) {
+    return json({ error: 'Unauthorized' }, 401);
+  }
   const url = Deno.env.get('SUPABASE_URL')!;
   const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
   const db = createClient(url, key);

@@ -2,6 +2,7 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { Home, Newspaper, PlusCircle, Bell, User } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
+import { useNotifications } from '../../hooks/useNotifications';
 
 const navItems = [
   { to: '/home', icon: Home, label: 'Home' },
@@ -13,6 +14,7 @@ const navItems = [
 
 export const BottomNav = () => {
   const { profile } = useAuth();
+  const { unreadCount } = useNotifications();
   const activeItems = profile?.role === 'authority'
     ? [
         { to: '/admin', icon: Home, label: 'Dashboard' },
@@ -54,7 +56,7 @@ export const BottomNav = () => {
                 </div>
               ) : (
                 <>
-                  <Icon className="w-5 h-5" />
+                  <span className="relative"><Icon className="w-5 h-5" />{to === '/notifications' && unreadCount > 0 && <span className="absolute -top-2 -right-2 min-w-4 h-4 px-1 flex items-center justify-center rounded-full bg-rose-500 text-[9px] leading-none text-white">{unreadCount > 99 ? '99+' : unreadCount}</span>}</span>
                   <span className="text-[10px] font-medium">{label}</span>
                   {isActive && (
                     <span className="absolute bottom-0 w-1 h-1 rounded-full bg-emerald-400" />
