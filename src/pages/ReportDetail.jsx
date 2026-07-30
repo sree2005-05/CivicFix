@@ -12,7 +12,7 @@ import { CommentInput } from '../components/reports/CommentInput';
 import { ConfidenceBadge } from '../components/reports/ConfidenceBadge';
 
 const DetailSkeleton = () => (
-  <div className="flex flex-col gap-6 animate-pulse max-w-2xl mx-auto px-4 py-6">
+  <div className="resident-experience flex flex-col gap-6 animate-pulse max-w-2xl mx-auto px-4 pt-28 py-6">
     <div className="h-6 w-24 bg-slate-800 rounded-full" />
     <div className="h-64 rounded-2xl bg-slate-800" />
     <div className="flex justify-between gap-4">
@@ -61,7 +61,7 @@ export const ReportDetail = () => {
 
   if (error || !report) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-16 flex flex-col items-center gap-4 text-center">
+      <div className="resident-experience max-w-2xl mx-auto px-4 pt-28 py-16 flex flex-col items-center gap-4 text-center">
         <div className="w-12 h-12 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center">
           <ArrowLeft className="w-6 h-6 text-rose-450" />
         </div>
@@ -82,7 +82,7 @@ export const ReportDetail = () => {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6 flex flex-col gap-6">
+    <div className="resident-experience max-w-2xl mx-auto px-4 pt-28 py-10 flex flex-col gap-6">
       {/* Header */}
       <div className="flex items-center gap-3">
         <button

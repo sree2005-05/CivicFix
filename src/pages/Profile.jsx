@@ -43,7 +43,7 @@ export const Profile = () => {
   ];
 
   return (
-    <div className="max-w-md mx-auto px-4 py-6 flex flex-col gap-6">
+    <div className="resident-experience max-w-md mx-auto px-4 pt-28 py-10 flex flex-col gap-6">
       {/* Header */}
       <h1 className="text-xl font-bold text-slate-100">Profile</h1>
 
