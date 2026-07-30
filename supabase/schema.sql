@@ -1,0 +1,98 @@
+-- Enable UUID extension
+create extension if not exists "uuid-ossp";
+
+-- 1. Profiles Table
+create table public.profiles (
+  id uuid references auth.users(id) primary key,
+  name text,
+  role text default 'resident' check (role in ('resident', 'authority')),
+  avatar_url text,
+  created_at timestamptz default now()
+);
+
+alter table public.profiles enable row level security;
+
+create policy "Users can view all profiles"
+  on public.profiles for select using (true);
+
+create policy "Users can update own profile"
+  on public.profiles for update using (auth.uid() = id);
+
+-- Trigger to auto-create profile on auth signup
+create or replace function public.handle_new_user()
+returns trigger as $$
+begin
+  insert into public.profiles (id, name)
+  values (new.id, coalesce(new.raw_user_meta_data->>'name', 'Resident User'));
+  return new;
+end;
+$$ language plpgsql security definer;
+
+create or replace trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute procedure public.handle_new_user();
+
+-- 2. Reports Table
+create table public.reports (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references public.profiles(id) not null,
+  image_url text not null,
+  title text not null,
+  description text not null,
+  category text not null check (category in
+    ('Roads','Sanitation','Electricity','Water Supply','Public Safety','Parks','Disaster Management','Others')),
+  priority text not null check (priority in ('Low','Medium','High','Critical')) default 'Medium',
+  department text,
+  status text not null default 'Reported' check (status in
+    ('Reported','Under Review','In Progress','Resolved')),
+  ai_confidence numeric,          -- nullable, populated in Stage 2
+  latitude double precision,
+  longitude double precision,
+  created_at timestamptz default now()
+);
+
+alter table public.reports enable row level security;
+
+create policy "Anyone can view reports"
+  on public.reports for select using (true);
+
+create policy "Users can insert own reports"
+  on public.reports for insert with check (auth.uid() = user_id);
+
+create policy "Users can update own reports"
+  on public.reports for update using (auth.uid() = user_id);
+
+-- 3. Supports Table (Placeholder Schema)
+create table public.supports (
+  user_id uuid references public.profiles(id),
+  report_id uuid references public.reports(id),
+  created_at timestamptz default now(),
+  primary key (user_id, report_id)
+);
+
+alter table public.supports enable row level security;
+create policy "Users manage own supports" on public.supports for all using (auth.uid() = user_id);
+
+-- 4. Comments Table (Placeholder Schema)
+create table public.comments (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references public.profiles(id),
+  report_id uuid references public.reports(id),
+  comment text not null,
+  created_at timestamptz default now()
+);
+
+alter table public.comments enable row level security;
+create policy "Users manage own comments" on public.comments for all using (auth.uid() = user_id);
+
+-- 5. Notifications Table (Placeholder Schema)
+create table public.notifications (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references public.profiles(id),
+  message text not null,
+  is_read boolean default false,
+  created_at timestamptz default now()
+);
+
+alter table public.notifications enable row level security;
+create policy "Users view own notifications" on public.notifications for select using (auth.uid() = user_id);
