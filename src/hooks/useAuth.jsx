@@ -72,12 +72,39 @@ export const AuthProvider = ({ children }) => {
     };
   }, []);
 
+  const formatAuthError = (error) => {
+    const message = error?.message || '';
+    const normalized = message.toLowerCase();
+
+    if (normalized.includes('rate limit') || normalized.includes('too many') || normalized.includes('email rate')) {
+      return 'Too many signup attempts for this email. Please wait a few minutes and try again.';
+    }
+
+    if (
+      normalized.includes('already registered') ||
+      normalized.includes('already exists') ||
+      normalized.includes('user already')
+    ) {
+      return 'An account with this email already exists. Please sign in instead.';
+    }
+
+    if (normalized.includes('invalid email')) {
+      return 'Please enter a valid email address.';
+    }
+
+    if (normalized.includes('password')) {
+      return 'Please choose a stronger password.';
+    }
+
+    return message || 'Signup failed. Please try again.';
+  };
+
   const login = async (email, password) => {
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
-    if (error) throw error;
+    if (error) throw new Error(formatAuthError(error));
     return data;
   };
 
@@ -91,7 +118,7 @@ export const AuthProvider = ({ children }) => {
         },
       },
     });
-    if (error) throw error;
+    if (error) throw new Error(formatAuthError(error));
     
     // We attempt to insert a profile manually in case the DB trigger fails due to permissions or latency
     try {

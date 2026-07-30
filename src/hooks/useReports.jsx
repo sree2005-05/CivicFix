@@ -57,14 +57,11 @@ export const useReports = () => {
     }
   }, []);
 
-  // Submit a new civic issue report
-  const submitReport = useCallback(async (formData, file) => {
-    if (!user) throw new Error('You must be logged in to submit a report.');
-    setLoading(true);
-    setError(null);
+  // Upload the image file to 'report-images' bucket and return its public URL
+  const uploadReportImage = useCallback(async (file) => {
+    if (!user) throw new Error('You must be logged in to upload an image.');
     try {
-      // 1. Upload the image file to 'report-images' bucket
-      const fileExt = file.name.split('.').pop();
+      const fileExt = file.name.split('.').pop() || 'jpg';
       const fileName = `${user.id}/${Date.now()}.${fileExt}`;
       const { error: uploadError } = await supabase.storage
         .from('report-images')
@@ -75,15 +72,27 @@ export const useReports = () => {
 
       if (uploadError) throw uploadError;
 
-      // 2. Fetch the public image URL
       const { data: { publicUrl } } = supabase.storage
         .from('report-images')
         .getPublicUrl(fileName);
 
-      // 3. Insert report row
+      return publicUrl;
+    } catch (err) {
+      console.error('Error uploading image:', err.message);
+      throw err;
+    }
+  }, [user]);
+
+  // Submit a new civic issue report
+  const submitReport = useCallback(async (formData, imageUrl, aiConfidence = null, department = null) => {
+    if (!user) throw new Error('You must be logged in to submit a report.');
+    setLoading(true);
+    setError(null);
+    try {
+      // Insert report row with pre-uploaded imageUrl and AI metadata
       const reportPayload = {
         user_id: user.id,
-        image_url: publicUrl,
+        image_url: imageUrl,
         title: formData.title,
         description: formData.description,
         category: formData.category,
@@ -91,6 +100,8 @@ export const useReports = () => {
         latitude: formData.latitude || null,
         longitude: formData.longitude || null,
         status: 'Reported',
+        ai_confidence: aiConfidence,
+        department: department,
       };
 
       const { data, error: insertError } = await supabase
@@ -116,6 +127,7 @@ export const useReports = () => {
     error,
     fetchMyReports,
     fetchAllReports,
+    uploadReportImage,
     submitReport,
   };
 };

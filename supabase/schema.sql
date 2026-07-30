@@ -96,3 +96,32 @@ create table public.notifications (
 
 alter table public.notifications enable row level security;
 create policy "Users view own notifications" on public.notifications for select using (auth.uid() = user_id);
+
+-- 6. Storage Bucket and Policies
+insert into storage.buckets (id, name, public)
+values ('report-images', 'report-images', true)
+on conflict (id) do nothing;
+
+-- Policy to allow authenticated users to upload to their own folder in report-images
+create policy "Allow authenticated users to upload to their own folder"
+on storage.objects for insert
+to authenticated
+with check (
+  bucket_id = 'report-images' AND
+  (storage.foldername(name))[1] = auth.uid()::text
+);
+
+-- Policy to allow anyone to select/view images in the public bucket
+create policy "Allow public read access to report-images"
+on storage.objects for select
+to public
+using (bucket_id = 'report-images');
+
+-- Policy to allow users to delete their own uploaded images
+create policy "Allow users to delete their own uploads"
+on storage.objects for delete
+to authenticated
+using (
+  bucket_id = 'report-images' AND
+  (storage.foldername(name))[1] = auth.uid()::text
+);

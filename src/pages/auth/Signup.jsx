@@ -22,6 +22,8 @@ export const Signup = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
+
     if (!form.name || !form.email || !form.password || !form.confirmPassword) {
       setError('Please fill in all fields.');
       return;
@@ -36,10 +38,15 @@ export const Signup = () => {
     }
 
     setLoading(true);
+    setError('');
+    setSuccess('');
     try {
-      await signup(form.name, form.email, form.password);
-      // Check if email confirmation is required
-      setSuccess('Account created! Redirecting...');
+      const data = await signup(form.name, form.email, form.password);
+      if (data?.session) {
+        setSuccess('Account created successfully! Logging you in...');
+      } else {
+        setSuccess('Account created! Please check your email to confirm your account.');
+      }
       setTimeout(() => navigate('/home', { replace: true }), 1500);
     } catch (err) {
       setError(err.message || 'Signup failed. Please try again.');
