@@ -1,0 +1,3 @@
+import React from 'react';
+import { Bell } from 'lucide-react';
+export const NotificationItem = ({ notification, onRead }) => <button onClick={() => onRead(notification)} className={`w-full flex gap-3 text-left p-4 rounded-2xl border transition-colors ${notification.is_read ? 'bg-slate-900/50 border-slate-800 text-slate-400' : 'bg-emerald-500/10 border-emerald-500/30 text-slate-100'}`}><div className="relative"><Bell className="w-5 h-5 text-emerald-400"/>{!notification.is_read && <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-400"/>}</div><div><p className="text-sm font-medium">{notification.message}</p><p className="text-xs text-slate-500 mt-1">{new Date(notification.created_at).toLocaleString('en-IN')}</p></div></button>;

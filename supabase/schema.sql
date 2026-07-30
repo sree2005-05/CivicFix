@@ -59,8 +59,35 @@ create policy "Anyone can view reports"
 create policy "Users can insert own reports"
   on public.reports for insert with check (auth.uid() = user_id);
 
-create policy "Users can update own reports"
-  on public.reports for update using (auth.uid() = user_id);
+create policy "Owners can update own report content"
+  on public.reports for update
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+create policy "Authorities can update any report"
+  on public.reports for update
+  using (
+    exists (select 1 from public.profiles where profiles.id = auth.uid() and profiles.role = 'authority')
+  )
+  with check (
+    exists (select 1 from public.profiles where profiles.id = auth.uid() and profiles.role = 'authority')
+  );
+
+create or replace function public.prevent_non_authority_status_change()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if new.status is distinct from old.status and not exists (
+    select 1 from public.profiles where id = auth.uid() and role = 'authority'
+  ) then
+    raise exception 'Only authority users can change a report status';
+  end if;
+  return new;
+end;
+$$;
+
+create trigger enforce_report_status_authority
+  before update on public.reports
+  for each row execute procedure public.prevent_non_authority_status_change();
 
 -- 3. Supports Table (Placeholder Schema)
 create table public.supports (
@@ -96,6 +123,22 @@ create table public.notifications (
 
 alter table public.notifications enable row level security;
 create policy "Users view own notifications" on public.notifications for select using (auth.uid() = user_id);
+create policy "Users can mark own notifications read" on public.notifications for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+create or replace function public.notify_status_change()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if new.status is distinct from old.status then
+    insert into public.notifications (user_id, message)
+    values (new.user_id, 'Your report "' || new.title || '" is now: ' || new.status);
+  end if;
+  return new;
+end;
+$$;
+
+create trigger on_report_status_change
+  after update on public.reports
+  for each row execute procedure public.notify_status_change();
 
 -- 6. Storage Bucket and Policies
 insert into storage.buckets (id, name, public)

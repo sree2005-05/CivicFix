@@ -4,7 +4,7 @@ import { Home, Newspaper, PlusCircle, Bell, User, Shield } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { Button } from '../ui/Button';
 
-const navItems = [
+const residentNavItems = [
   { to: '/home', icon: Home, label: 'Home' },
   { to: '/feed', icon: Newspaper, label: 'Community Feed' },
   { to: '/my-reports', icon: Shield, label: 'My Reports' },
@@ -14,6 +14,14 @@ const navItems = [
 
 export const NavBar = () => {
   const { profile } = useAuth();
+  const navItems = profile?.role === 'authority'
+    ? [
+        { to: '/admin', icon: Home, label: 'Dashboard' },
+        { to: '/admin/reports', icon: Newspaper, label: 'Reports' },
+        { to: '/admin/analytics', icon: Bell, label: 'Analytics' },
+        { to: '/admin/profile', icon: User, label: 'Profile' },
+      ]
+    : residentNavItems;
 
   return (
     <nav className="hidden md:flex sticky top-0 z-50 glass border-b border-white/5 px-6 py-4 items-center justify-between">
@@ -49,11 +57,7 @@ export const NavBar = () => {
       </ul>
 
       {/* Report CTA */}
-      <NavLink to="/report">
-        <Button variant="primary" size="md" icon={PlusCircle}>
-          Report Issue
-        </Button>
-      </NavLink>
+      {profile?.role !== 'authority' && <NavLink to="/report"><Button variant="primary" size="md" icon={PlusCircle}>Report Issue</Button></NavLink>}
     </nav>
   );
 };

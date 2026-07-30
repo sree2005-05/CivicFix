@@ -1,6 +1,8 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { ProtectedRoute } from './ProtectedRoute';
+import { RequireRole } from './RequireRole';
+import { useAuth } from '../hooks/useAuth';
 import { AppShell } from '../components/layout/AppShell';
 
 // Auth pages
@@ -15,11 +17,20 @@ import { CommunityFeed } from '../pages/CommunityFeed';
 import { ReportDetail } from '../pages/ReportDetail';
 import { Notifications } from '../pages/Notifications';
 import { Profile } from '../pages/Profile';
+import { Dashboard } from '../pages/admin/Dashboard';
+import { Reports } from '../pages/admin/Reports';
+import { ReportDetailAdmin } from '../pages/admin/ReportDetailAdmin';
+import { AdminProfile } from '../pages/admin/Profile';
+import { Analytics } from '../pages/admin/Analytics';
 
 const ProtectedWithShell = ({ children }) => (
   <ProtectedRoute>
     <AppShell>{children}</AppShell>
   </ProtectedRoute>
+);
+
+const RoleWithShell = ({ role, children }) => (
+  <RequireRole role={role}><AppShell>{children}</AppShell></RequireRole>
 );
 
 export const AppRouter = () => {
@@ -33,63 +44,74 @@ export const AppRouter = () => {
       <Route
         path="/home"
         element={
-          <ProtectedWithShell>
+          <RoleWithShell role="resident">
             <Home />
-          </ProtectedWithShell>
+          </RoleWithShell>
         }
       />
       <Route
         path="/report"
         element={
-          <ProtectedWithShell>
+          <RoleWithShell role="resident">
             <ReportIssue />
-          </ProtectedWithShell>
+          </RoleWithShell>
         }
       />
       <Route
         path="/report/:id"
         element={
-          <ProtectedWithShell>
+          <RoleWithShell role="resident">
             <ReportDetail />
-          </ProtectedWithShell>
+          </RoleWithShell>
         }
       />
       <Route
         path="/my-reports"
         element={
-          <ProtectedWithShell>
+          <RoleWithShell role="resident">
             <MyReports />
-          </ProtectedWithShell>
+          </RoleWithShell>
         }
       />
       <Route
         path="/feed"
         element={
-          <ProtectedWithShell>
+          <RoleWithShell role="resident">
             <CommunityFeed />
-          </ProtectedWithShell>
+          </RoleWithShell>
         }
       />
       <Route
         path="/notifications"
         element={
-          <ProtectedWithShell>
+          <RoleWithShell role="resident">
             <Notifications />
-          </ProtectedWithShell>
+          </RoleWithShell>
         }
       />
       <Route
         path="/profile"
         element={
-          <ProtectedWithShell>
+          <RoleWithShell role="resident">
             <Profile />
-          </ProtectedWithShell>
+          </RoleWithShell>
         }
       />
 
+      <Route path="/admin" element={<RoleWithShell role="authority"><Dashboard /></RoleWithShell>} />
+      <Route path="/admin/reports" element={<RoleWithShell role="authority"><Reports /></RoleWithShell>} />
+      <Route path="/admin/reports/:id" element={<RoleWithShell role="authority"><ReportDetailAdmin /></RoleWithShell>} />
+      <Route path="/admin/analytics" element={<RoleWithShell role="authority"><Analytics /></RoleWithShell>} />
+      <Route path="/admin/profile" element={<RoleWithShell role="authority"><AdminProfile /></RoleWithShell>} />
+
       {/* Default redirect */}
-      <Route path="/" element={<Navigate to="/home" replace />} />
-      <Route path="*" element={<Navigate to="/home" replace />} />
+      <Route path="/" element={<ProtectedRoute><RoleRedirect /></ProtectedRoute>} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
+};
+
+const RoleRedirect = () => {
+  const { profile } = useAuth();
+  return <Navigate to={profile?.role === 'authority' ? '/admin' : '/home'} replace />;
 };

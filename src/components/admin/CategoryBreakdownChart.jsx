@@ -1,0 +1,3 @@
+import React from 'react';
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
+export const CategoryBreakdownChart = ({ data }) => <div className="h-72"><ResponsiveContainer width="100%" height="100%"><BarChart data={data}><XAxis dataKey="category" stroke="#64748b" fontSize={10} interval={0} angle={-20} textAnchor="end" height={65}/><YAxis stroke="#64748b" fontSize={11}/><Tooltip contentStyle={{ background: '#0f172a', border: '1px solid #334155', borderRadius: 12 }}/><Bar dataKey="count" name="Reports" fill="#2dd4bf" radius={[6,6,0,0]}/></BarChart></ResponsiveContainer></div>;

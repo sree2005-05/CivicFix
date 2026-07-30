@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { Home, Newspaper, PlusCircle, Bell, User } from 'lucide-react';
+import { useAuth } from '../../hooks/useAuth';
 
 const navItems = [
   { to: '/home', icon: Home, label: 'Home' },
@@ -11,10 +12,19 @@ const navItems = [
 ];
 
 export const BottomNav = () => {
+  const { profile } = useAuth();
+  const activeItems = profile?.role === 'authority'
+    ? [
+        { to: '/admin', icon: Home, label: 'Dashboard' },
+        { to: '/admin/reports', icon: Newspaper, label: 'Reports' },
+        { to: '/admin/analytics', icon: Bell, label: 'Analytics' },
+        { to: '/admin/profile', icon: User, label: 'Profile' },
+      ]
+    : navItems;
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 glass border-t border-white/5 pb-safe">
       <div className="flex items-center justify-around px-2 py-2 max-w-lg mx-auto">
-        {navItems.map(({ to, icon: Icon, label, isCenter }) => (
+        {activeItems.map(({ to, icon: Icon, label, isCenter }) => (
           <NavLink
             key={to}
             to={to}

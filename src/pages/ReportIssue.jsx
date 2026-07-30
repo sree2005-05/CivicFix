@@ -69,6 +69,7 @@ export const ReportIssue = () => {
       } catch (aiErr) {
         console.warn('AI analysis failed. Falling back to manual details entry:', aiErr);
         setAiAnalysisResult(null);
+        setError(`AI analysis could not be completed: ${aiErr.message || 'Please enter the report details manually.'}`);
       }
 
       setStep(STEPS.DETAILS);
